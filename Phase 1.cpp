@@ -149,8 +149,7 @@ int main() {
 
 	int total, choice, food, transport, accommodation, dest, tr, dur, bud, act, rooms, nights;
 	double perRoom;
-	
-	
+
 	food = 0;
 	transport = 0;
 	accommodation = 0;
@@ -165,7 +164,8 @@ int main() {
 	}
 	while (choice != 3) {
 		switch (choice) {
-		case 1: dest = destination();
+		case 1:
+			dest = destination();
 			if (dest == 7000) {
 				food = 3000;
 				transport = 4000;
@@ -205,28 +205,27 @@ int main() {
 			act *= tr;
 			total = food + accommodation + transport + act;
 			bud = budget();
-		
+
 			if (bud >= total)
 				cout << "WITHIN BUDGET - remaining PKR" << bud - total << endl;
 			else
 				cout << "OVER BUDGET - exceeded by PKR " << total - bud << endl;
-			}
+
 			cout << "Cost of food: " << food << endl;
 			cout << "Cost of transport: " << transport << endl;
 			cout << "Cost of accommodation: " << accommodation << endl;
 			cout << "Cost of activities: " << act << endl;
-			cout << "Total cost of the trip: " << act + accommodation + transport + food;
-
+			cout << "Total cost of the trip: " << act + accommodation + transport + food << endl;
 			break;
 
-		case 2: 
+		case 2:
 			cout << "No.  Destination  Accommodation               Transport                      Food\n";
 			cout << "                  (PKR per room per night)    (PKR per person, return trip)  (PKR per person per day)\n";
 			cout << "1    Murree       9,200                       4,000                          3,000\n";
 			cout << "2    Hunza        12,000                      15,000                         3,000\n";
 			cout << "3    Swat         8,000                       6,000                          2,000\n";
 			cout << "4    Naran        10,000                      8,000                          2,500\n";
-
+			break;
 		}
 		menu();
 		cin >> choice;
