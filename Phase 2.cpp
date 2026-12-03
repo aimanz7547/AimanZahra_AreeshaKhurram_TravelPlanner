@@ -1,40 +1,65 @@
 #include <iostream>
-#include <cmath>
 #include <string>
 using namespace std;
+const int row = 4, col = 5;
 
-int destination() {
-	int choice, cost;
-	cost = 0;
-	cout << "Choose a destination\n" <<
-		"1. Murree\n" <<
-		"2. Hunza\n" <<
-		"3. Swat\n"
-		<< "4. Naran\nChoose a number\n";
+int destination(string destinations[],int size) {
+	int choice;
+	cout << "Choose a destination\n";
+	for (int i = 0;i < size;i++) {
+		cout << i + 1 << ": " << destinations[i] << endl;
+	}
 	cin >> choice;
 	while (choice > 4 || choice < 1) {
 		cout << "ERROR! choose a destination again!\n";
-		cout << "1. Murree\n" <<
-			"2. Hunza\n" <<
-			"3. Swat\n"
-			<< "4. Naran\nChoose a number\n";
+		for (int i = 0;i < size;i++) {
+			cout << i + 1 << ": " << destinations[i] << endl;
+		}
 		cin >> choice;
 	}
-	switch (choice) {
-	case 1: cost = 7000;break;
-	case 2: cost = 18000;break;
-	case 3: cost = 8000;break;
-	case 4: cost = 10500;
-	}
-	return cost;
+	return choice;
 }
+int search(string array[], int size, string entered) {
+	int index = -1, i = 0, found = 0;
+	while (i < size && found == 0) {
+		if (array[i] == entered) {
+			found = 1;
+			index = i;
+		}
+		i++;
+	}
+	return index;
+}
+void lookup(string destinations[], int size1, string activities[], int size2, int activityR[][col], int rows) {
+	string dest, act;
+	int destination, activity;
+	cout << "This program is case sensitive. type your inputs wisely.\n";
+	cout << "Enter name of destination:\n";
+	cin >> dest;
+	cout << "Enter name of activity:\n";
+	cin >> act;
+	destination = search(destinations, size1, dest);
+	activity = search(activities, size2, act);
+	if (destination != -1 && activity != -1) {
+		cout << "Cost of activity: " << act << " At destination: " << dest << " PKR per person: " << activityR[destination][activity] << endl;
+	}
+	else if (destination == -1 && activity >-1) {
+		cout << "Destination not found\n";
+	}
+	else if (activity == -1&& destination>-1) {
+		cout << "Activity not found\n";
+	}
+	else
+		cout << "Activity and Destination both not found\n";
 
-
+}
 void menu() {
 	cout << "\n------MENU------\n";
 	cout << "1. Plan a trip\n"
 		<< "2. View available destinations\n"
-		<< "3. Exit\n";
+		<< "3. Look up activity cost\n"
+		<< "4. Exit\n";
+	
 }
 //traveller and duration
 int travellers() {
@@ -60,83 +85,48 @@ int duration() {
 	return number;
 }
 
-int  activities() {
-	int cost, choice, count, a = 0, b = 0, c = 0, d = 0, e = 0;
-	cout << "We offer five activities.\n 1. Sightseeing Rs.600 \n 2. Hiking Rs. 1,200. \n 3. Boating Rs. 1,100.\n 4. Museum Rs. 350.\n 5. Adventure Rs. 1,800\n Note: The cost mentioned is per person.\n";
-	cout << "Would you like to select from these activities? If yes, type the activity's number. If no, type 0.\n";
+int  activities(int dest,string activity[], int size,int activityR[][col],int rows) {
+	int cost=0, choice;
+	int chosen[col] = { 0 };
+	dest--;
+	cout << "We offer 5 different activities" << endl;
+	for (int i = 0;i < size;i++) {
+		cout << i + 1 << ": " << activity[i] << " Rs. " << activityR[dest][i] << endl;
+	}
+	cout << "Note: the cost mentioned is per person\nWould you like to select from these activities? If yes, type the activity's number. If no, type 0\n";
 	cin >> choice;
-	cost = 0;
-	count = 0;
-	while (choice < 0 || choice>5) {
-		cout << "ERROR!\nWe offer five activities.\n 1. Sightseeing Rs.600 \n 2. Hiking Rs. 1,200. \n 3. Boating Rs. 1,100.\n 4. Museum Rs. 350.\n 5. Adventure Rs. 1,800\n Note: The cost mentioned is per person.\n";
-		cout << "Would you like to select from these activities? If yes, type the activity's number. If no, type 0.\n";
-		cout << "Choose again!\n";
+	while (choice < 0 || choice>size) {
+		cout << "ERROR!\nWe offer five activities.\n ";
+		for (int i = 0;i < size;i++) {
+			cout << i + 1 << ": " << activity[i] << " Rs. " << activityR[dest][i] << endl;
+		}
+		cout << "Note: the cost mentioned is per person\nWould you like to select from these activities? If yes, type the activity's number. If no, type 0\n";
 		cin >> choice;
 	}
-	while (choice != 0 && count < 5) {
-		switch (choice) {
-		case 1:
-			if (a == 0) {
-				cost += 600;
-				a = 1;
-				count++;
-			}
-			else {
-				cout << "Already added\n";
-				count--;
-			}
-			break;
-		case 2:
-			if (b == 0) {
-				cost += 1200;
-				b = 1;
-				count++;
-			}
-			else {
-				cout << "Already added\n";
-				count--;
-			}
-			break;
-		case 3:
-			if (c == 0) {
-				cost += 1100;
-				c = 1;
-				count++;
-			}
-			else {
-				cout << "Already added\n";
-				count--;
-			}
-			break;
-		case 4:
-			if (d == 0) {
-				cost += 350;
-				d = 1;
-				count++;
-			}
-			else {
-				cout << "Already added\n";
-				count--;
-				
-			}
-			break;
-		case 5:
-			if (e == 0) {
-				cost += 1800;
-				e = 1;
-				count++;
-			}
-			else {
-				cout << "Already added\n";
-				count--;
-			}
-			break;
+	int count = 0;
+	while (choice != 0 && count < size) {
+		if (chosen[choice - 1] == 0) {
+			cost += activityR[dest][choice - 1];
+			chosen[choice - 1] = 1;
+			count++;
 		}
-		cout << "We offer five activities.\n 1. Sightseeing Rs.600 \n 2. Hiking Rs. 1,200. \n 3. Boating Rs. 1,100.\n 4. Museum Rs. 350.\n 5. Adventure Rs. 1,800\n Note: The cost mentioned is per person.\n";
-		cout << "Would you like to select another one of these activities? If yes, type the activity's number. If no, type zero.\n";
-		cin >> choice;
-		count++;
+		else
+			cout << "Already added\n";
 
+		cout << "We offer 5 different activities" << endl;
+		for (int i = 0;i < size;i++) {
+			cout << i + 1 << ": " << activity[i] << " Rs. " << activityR[dest][i] << endl;
+		}
+		cout << "Note: the cost mentioned is per person\nWould you like to select from these activities? If yes, type the activity's number. If no, type 0\n";
+		cin >> choice;
+		while (choice < 0 || choice>size) {
+			cout << "ERROR!\nWe offer five activities.\n ";
+			for (int i = 0;i < size;i++) {
+				cout << i + 1 << ": " << activity[i] << " Rs. " << activityR[dest][i] << endl;
+			}
+			cout << "Note: the cost mentioned is per person\nWould you like to select from these activities? If yes, type the activity's number. If no, type 0\n";
+			cin >> choice;
+		}
 	}
 	return cost;
 }
@@ -152,86 +142,98 @@ int budget() {
 	return b;
 }
 int main() {
+	int foodR[row] = { 3000,3000,2000,2500 };
+	int accommodationR[row] = { 9000,12000,8000,10000 };
+	int transportR[row] = { 4000,15000,6000,8000 };
+	int activityR[row][col] = { { 500,1000,800,300,1500 },{ 700,1200,1500,400,2000 }
+	,{ 400,900,1000,350,1800 },{ 600,1500,1200,300,2200 } };
+
+	string activity[col] = { "Sightseeing","Hiking","Boating","Museum","Adventure" };
+
+	string destinations[row] = { "Murree","Hunza","Swat","Naran" };
 
 	int total, choice, food, transport, accommodation, dest, tr, dur, bud, act, rooms, nights;
 	double perRoom;
-
+	tr = 1;
+	bud = -1;
 	food = 0;
 	transport = 0;
 	accommodation = 0;
 	act = 0;
 	menu();
 	cin >> choice;
-	while (choice < 1 || choice>3) {
+	while (choice < 1 || choice>4) {
 		cout << "ERROR!\n";
 		menu();
 		cout << "Choose again\n";
 		cin >> choice;
 	}
-	while (choice != 3) {
+	while (choice != 4) {
 		switch (choice) {
-		case 1:
-			dest = destination();
-			if (dest == 7000) {
+		case 1: dest = destination(destinations,row);
+			if (dest == 1) {
 				food = 3000;
 				transport = 4000;
 			}
-			else if (dest == 18000) {
+			else if (dest == 2) {
 				food = 3000;
 				transport = 15000;
 			}
-			else if (dest == 8000) {
+			else if (dest == 3) {
 				food = 2000;
 				transport = 6000;
 			}
-			else if (dest == 10500) {
+			else if (dest == 4) {
 				food = 2500;
 				transport = 8000;
 			}
 			tr = travellers();
 			food *= tr;
 			transport *= tr;
-			rooms = round(tr / 2.0);
+			rooms = (tr + 1) / 2.0;
 			dur = duration();
 			food *= dur;
 			nights = dur - 1;
-			if (dest == 7000) {
+			if (dest == 1) {
 				accommodation = 9000 * nights * rooms;
 			}
-			else if (dest == 18000) {
+			else if (dest == 2) {
 				accommodation = 12000 * nights * rooms;
 			}
-			else if (dest == 8000) {
+			else if (dest == 3) {
 				accommodation = 8000 * nights * rooms;
 			}
-			else if (dest == 10500) {
+			else if (dest == 4) {
 				accommodation = 10000 * nights * rooms;
 			}
-			act = activities();
+			act = activities(dest,activity,col,activityR,row);
 			act *= tr;
 			total = food + accommodation + transport + act;
 			bud = budget();
-
-			if (bud >= total)
-				cout << "WITHIN BUDGET - remaining PKR" << bud - total << endl;
-			else
-				cout << "OVER BUDGET - exceeded by PKR " << total - bud << endl;
-
+			if (bud != -1) {
+				if (bud >= total)
+					cout << "WITHIN BUDGET - remaining PKR" << bud - total << endl;
+				else
+					cout << "OVER BUDGET - exceeded by PKR " << total - bud << endl;
+			}
 			cout << "Cost of food: " << food << endl;
 			cout << "Cost of transport: " << transport << endl;
 			cout << "Cost of accommodation: " << accommodation << endl;
 			cout << "Cost of activities: " << act << endl;
-			cout << "Total cost of the trip: " << act + accommodation + transport + food << endl;
+			cout << "Total cost of the trip: " << act + accommodation + transport + food;
+
 			break;
 
 		case 2:
-			cout << "No.  Destination  Accommodation               Transport                      Food\n";
-			cout << "                  (PKR per room per night)    (PKR per person, return trip)  (PKR per person per day)\n";
-			cout << "1    Murree       9,200                       4,000                          3,000\n";
-			cout << "2    Hunza        12,000                      15,000                         3,000\n";
-			cout << "3    Swat         8,000                       6,000                          2,000\n";
-			cout << "4    Naran        10,000                      8,000                          2,500\n";
+			for (int i = 0;i < row;i++) {
+				cout << "\n No. " << i + 1 << ": " << destinations[i] << endl;
+				cout << " Accommodation(PKR per room per night): " << accommodationR[i] << endl;
+				cout << " Transport(PKR per person, return): " << transportR[i] << endl;
+				cout << " Food(PKR per person per day): " << foodR[i] << endl;
+			}
 			break;
+		case 3:
+			lookup(destinations,row,activity,col,activityR,row);
 		}
 		menu();
 		cin >> choice;
