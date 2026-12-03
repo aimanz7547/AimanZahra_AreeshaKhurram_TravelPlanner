@@ -79,6 +79,7 @@ int  activities() {
 			if (a == 0) {
 				cost += 600;
 				a = 1;
+				count++;
 			}
 			else {
 				cout << "Already added\n";
@@ -89,6 +90,7 @@ int  activities() {
 			if (b == 0) {
 				cost += 1200;
 				b = 1;
+				count++;
 			}
 			else {
 				cout << "Already added\n";
@@ -99,6 +101,7 @@ int  activities() {
 			if (c == 0) {
 				cost += 1100;
 				c = 1;
+				count++;
 			}
 			else {
 				cout << "Already added\n";
@@ -109,16 +112,19 @@ int  activities() {
 			if (d == 0) {
 				cost += 350;
 				d = 1;
+				count++;
 			}
 			else {
 				cout << "Already added\n";
 				count--;
+				
 			}
 			break;
 		case 5:
 			if (e == 0) {
 				cost += 1800;
 				e = 1;
+				count++;
 			}
 			else {
 				cout << "Already added\n";
