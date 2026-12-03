@@ -149,8 +149,8 @@ int main() {
 
 	int total, choice, food, transport, accommodation, dest, tr, dur, bud, act, rooms, nights;
 	double perRoom;
-	tr = 1;
-	bud = -1;
+	
+	
 	food = 0;
 	transport = 0;
 	accommodation = 0;
@@ -205,11 +205,11 @@ int main() {
 			act *= tr;
 			total = food + accommodation + transport + act;
 			bud = budget();
-			if (bud != -1) {
-				if (bud >= total)
-					cout << "WITHIN BUDGET - remaining PKR" << bud - total << endl;
-				else
-					cout << "OVER BUDGET - exceeded by PKR " << total - bud << endl;
+		
+			if (bud >= total)
+				cout << "WITHIN BUDGET - remaining PKR" << bud - total << endl;
+			else
+				cout << "OVER BUDGET - exceeded by PKR " << total - bud << endl;
 			}
 			cout << "Cost of food: " << food << endl;
 			cout << "Cost of transport: " << transport << endl;
